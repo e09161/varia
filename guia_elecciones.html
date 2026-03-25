@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Manual completo del Presidente de Mesa | ONPE 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f0f4fa;
+            color: #1e2f3e;
+            line-height: 1.5;
+        }
+
+        /* header móvil */
+        .mobile-header {
+            background: #003366;
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .mobile-header h1 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .menu-toggle {
+            background: #ffaa33;
+            border: none;
+            color: #003366;
+            font-size: 1.5rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* navegación lateral */
+        .nav-drawer {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100%;
+            background: #002b4a;
+            color: white;
+            z-index: 200;
+            transition: left 0.3s ease;
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.3);
+        }
+
+        .nav-drawer.open {
+            left: 0;
+        }
+
+        .nav-drawer h3 {
+            border-left: 4px solid #ffaa33;
+            padding-left: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-drawer ul {
+            list-style: none;
+        }
+
+        .nav-drawer li {
+            margin: 0.8rem 0;
+        }
+
+        .nav-drawer a {
+            color: #e6f0ff;
+            text-decoration: none;
+            display: block;
+            padding: 0.4rem 0.5rem;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .nav-drawer a:hover {
+            background: #ffaa33;
+            color: #002b4a;
+        }
+
+        .close-drawer {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            float: right;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 150;
+            display: none;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* contenido principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 2rem;
+            }
+            .mobile-header {
+                display: none;
+            }
+            .nav-drawer {
+                position: static;
+                width: auto;
+                height: auto;
+                background: #eef2f7;
+                color: #1e2f3e;
+                padding: 0;
+                margin-bottom: 1.5rem;
+                box-shadow: none;
+            }
+            .nav-drawer .close-drawer, .nav-drawer .overlay {
+                display: none;
+            }
+            .nav-drawer ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                justify-content: center;
+            }
+            .nav-drawer li {
+                margin: 0;
+            }
+            .nav-drawer a {
+                background: #e2e8f0;
+                color: #003366;
+                padding: 0.4rem 1rem;
+                border-radius: 30px;
+                font-size: 0.9rem;
+            }
+            .nav-drawer a:hover {
+                background: #ffaa33;
+                color: #002b4a;
+            }
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin: 1.5rem 0 1rem;
+            color: #003366;
+            border-bottom: 3px solid #ffaa33;
+            display: inline-block;
+            padding-bottom: 0.2rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 1.2rem 0 0.7rem;
+            color: #1e4a76;
+        }
+
+        .card-highlight {
+            background: #fef9e6;
+            border-left: 5px solid #ffaa33;
+            padding: 0.8rem 1rem;
+            margin: 1rem 0;
+            border-radius: 12px;
+        }
+
+        .grid-roles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .role-card {
+            flex: 1;
+            min-width: 180px;
+            background: #f1f5f9;
+            border-radius: 1rem;
+            padding: 1rem;
+            border-top: 4px solid #ffaa33;
+        }
+
+        .timeline-item {
+            background: #fff8ed;
+            border-radius: 16px;
+            padding: 0.8rem 1rem;
+            margin: 0.8rem 0;
+            border-left: 8px solid #ffaa33;
+        }
+
+        .timeline-time {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #003366;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.6rem;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eef2ff;
+        }
+
+        .glossary-term {
+            color: #c4450c;
+            border-bottom: 1px dashed #ffaa33;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .glossary-term:hover {
+            background-color: #fff1e0;
+        }
+
+        .glossary-ref {
+            background: #fef6e6;
+            padding: 1rem;
+            border-radius: 16px;
+            margin: 1rem 0;
+        }
+
+        .color-badge {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 3px;
+            margin-right: 0.3rem;
+            vertical-align: middle;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5a6e7c;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+        }
+
+        .back2top {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            background: #003366;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            z-index: 90;
+        }
+    </style>
+</head>
+<body>
+<div class="mobile-header">
+    <h1>🗳️ Presidente de Mesa</h1>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+</div>
+<div class="overlay" id="overlay"></div>
+<div class="nav-drawer" id="navDrawer">
+    <button class="close-drawer" id="closeDrawer">✕</button>
+    <h3>📘 Índice completo</h3>
+    <ul>
+        <li><a href="#material">📦 Material electoral (3 paquetes)</a></li>
+        <li><a href="#colores-elecciones">🎨 Colores por elección</a></li>
+        <li><a href="#roles">👥 Roles de cada miembro</a></li>
+        <li><a href="#instalacion">🏛️ Instalación (6:00 a.m.)</a></li>
+        <li><a href="#sufragio">🗳️ Durante el sufragio</a></li>
+        <li><a href="#post-sufragio">📝 Cierre del sufragio</a></li>
+        <li><a href="#escrutinio">📊 Escrutinio detallado</a></li>
+        <li><a href="#final">🔚 Cierre de jornada</a></li>
+        <li><a href="#timeline">⏱️ Timeline completo</a></li>
+        <li><a href="#glosario">📖 Glosario interactivo</a></li>
+        <li><a href="#checklist">✅ Checklist final</a></li>
+    </ul>
+</div>
+
+<div class="container">
+    <h1 style="font-size:1.9rem;">📘 Manual completo del Presidente de Mesa</h1>
+    <p><strong>Elecciones Generales 2026 – ONPE</strong><br>Basado en el curso virtual oficial para miembros de mesa. Tu labor es fundamental para una votación ordenada y transparente.</p>
+
+    <!-- MATERIAL ELECTORAL -->
+    <section id="material">
+        <h2>📦 Material electoral: los tres paquetes</h2>
+        <p>El día de la jornada, a las <strong>6:00 a.m.</strong>, los miembros de mesa reciben del personal de la <span class="glossary-term" data-term="ONPE">ONPE</span> una <strong>caja con el material electoral</strong> que contiene tres paquetes:</p>
+        <div class="grid-roles">
+            <div class="role-card"><strong>📦 Paquete de útiles</strong><br>Lapiceros, tampón, cinta de embalaje.</div>
+            <div class="role-card"><strong>📋 Paquete de instalación</strong><br>Manual de instrucciones, cartilla para personeros, etiqueta de restos electorales, cédulas de sufragio, lista de electores, documentos electorales (Hoja de Control de Asistencia, Relación de no sorteados, actas, certificados, carteles), <strong>sobre de plástico anaranjado</strong>, bolsas separadoras de actas, material para marcado de cédulas.</div>
+            <div class="role-card"><strong>📊 Paquete de escrutinio</strong><br>Hojas borrador, <strong>sobres de plástico plomo, verde, celeste y rojo</strong>, guía de cédula, reglas guía, útiles (lápiz, borrador, tajador), sobre para impugnación, cargo de entrega, bolsa para reciclaje, bolsa para repliegue de cédulas no impugnadas.</div>
+        </div>
+    </section>
+
+    <!-- COLORES POR ELECCIÓN -->
+    <section id="colores-elecciones">
+        <h2>🎨 Colores por elección (bolsas separadoras)</h2>
+        <p>Cada una de las cinco elecciones tiene un color asignado para sus actas y bolsas separadoras:</p>
+        <table>
+            <thead><tr><th>Elección</th><th>Color de bolsa separadora</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Presidente y vicepresidentes</td><td><span class="color-badge" style="background:#38bdf8;"></span> Celeste</td></tr>
+                <tr><td>Senadores nacionales</td><td><span class="color-badge" style="background:#f472b6;"></span> Rosada</td></tr>
+                <tr><td>Senadores regionales</td><td><span class="color-badge" style="background:#a16207;"></span> Marrón</td></tr>
+                <tr><td>Diputados</td><td><span class="color-badge" style="background:#4ade80;"></span> Verde</td></tr>
+                <tr><td>Representantes ante el Parlamento Andino</td><td><span class="color-badge" style="background:#facc15;"></span> Amarilla</td></tr>
+            </tbody>
+        </table>
+        <p>Durante el escrutinio, las actas se guardan en <strong>sobres de colores: plomo, rojo, verde y celeste</strong> (un acta por sobre) antes de entregar a la ONPE.</p>
+    </section>
+
+    <!-- ROLES -->
+    <section id="roles">
+        <h2>👥 Roles de los miembros de mesa</h2>
+        <div class="grid-roles">
+            <div class="role-card"><strong>🔹 Presidente</strong><br>Recibe la caja, verifica el material, firma cédulas, lidera instalación, entrega cédulas al elector, supervisa el voto asistido, firma actas, dirige el escrutinio, coordina la entrega final.</div>
+            <div class="role-card"><strong>🔹 Secretario</strong><br>Se encarga de la lista de electores y el tampón, toma firma y huella, sella cédulas (en algunos momentos), apoya en el llenado de actas y hojas borrador, registra incidencias.</div>
+            <div class="role-card"><strong>🔹 Tercer miembro</strong><br>Se hace cargo del ánfora, controla que los votos se depositen, apoya en el sellado y orden de la cola, participa en el escrutinio (ordenar cédulas, sumar, etc.).</div>
+            <div class="role-card"><strong>🔹 Personeros</strong><br>Observan, pueden firmar actas si desean, presentan impugnaciones en el sobre correspondiente.</div>
+        </div>
+    </section>
+
+    <!-- INSTALACIÓN -->
+    <section id="instalacion">
+        <h2>🏛️ Instalación de la mesa (6:00 a.m.)</h2>
+        <div class="card-highlight">
+            <strong>Horario clave:</strong> Llegada 6:00 a.m., instalación hasta las 7:00 a.m. (inicio del sufragio). El presidente recibe la caja del personal de ONPE.
+        </div>
+        <ul>
+            <li>Revisar los tres paquetes con sus rótulos. Colocar el paquete de escrutinio en mesa auxiliar.</li>
+            <li>Pegar la <strong>etiqueta de restos electorales</strong> en la caja original.</li>
+            <li>Verificar que la relación de electores esté pegada en la entrada y los carteles de candidatos en la cámara secreta.</li>
+            <li>El presidente verifica que el total de cédulas sea igual al número de electores hábiles.</li>
+            <li><strong>Firma de cédulas</strong> por los tres miembros.</li>
+            <li>Llenar la <strong>Hoja de Control de Asistencia</strong> (firma y huella de todos los miembros presentes; si falta, escribir “FALTÓ”). Marcar recepción de relación de fallecidos y refrigerios.</li>
+            <li>Si hay miembros de la fila que asumen, registrar en la <strong>Relación de miembros de mesa no sorteados</strong>.</li>
+            <li>Guardar la Hoja de Control en el <strong>sobre anaranjado</strong>.</li>
+            <li>Desglosar las <strong>4 actas por cada una de las 5 elecciones</strong>. Llenar la <strong>sección A (Instalación)</strong> con hora de inicio, estado del material, cantidad de cédulas, observaciones, datos y firma de miembros (huella si no firma). Los personeros pueden firmar si desean.</li>
+            <li>Cubrir las actas con <strong>láminas de protección</strong> y guardarlas en sus bolsas separadoras por color (celeste, rosada, marrón, verde, amarilla). Colocarlas en mesa auxiliar.</li>
+            <li><strong>Organizar la mesa:</strong> presidente → cédulas; otro miembro → lista de electores y tampón; tercer miembro → ánfora.</li>
+        </ul>
+    </section>
+
+    <!-- SUFRAGIO -->
+    <section id="sufragio">
+        <h2>🗳️ Durante el sufragio (7:00 a.m. – 5:00 p.m.)</h2>
+        <h3>Procedimiento paso a paso</h3>
+        <ol style="margin-left:1.2rem;">
+            <li>Presidente solicita DNI, lo identifica y lo entrega al miembro a cargo de la lista.</li>
+            <li>Miembro de lista pregunta el número de orden, lo busca en la lista, verifica datos y comunica “conforme”.</li>
+            <li>Presidente entrega cédula y lapicero, indica pasar a la cabina.</li>
+            <li>Elector vota en la cámara secreta.</li>
+            <li>Miembro del ánfora pide depositar la cédula doblada en el ánfora.</li>
+            <li>Miembro de lista indica dónde firmar y colocar huella dactilar.</li>
+            <li>Presidente devuelve el DNI.</li>
+        </ol>
+        <h3>Trato preferente</h3>
+        <p>Se atiende primero a: adultos mayores, mujeres embarazadas, personas con niños, electores con discapacidad.</p>
+        <h3>Voto asistido y módulo temporal</h3>
+        <ul>
+            <li>Elector con discapacidad visual: si requiere plantilla braille, se solicita al personal de ONPE.</li>
+            <li>Puede ingresar a la cámara secreta con una persona de confianza.</li>
+            <li><strong>Módulo temporal de votación:</strong> cerca de la entrada para personas con dificultad de traslado. Los tres miembros de mesa se trasladan con el material necesario (dejan el resto al cuidado de la ONPE). Tras votar, regresan al aula. Puede usarse varias veces.</li>
+        </ul>
+        <h3>Atención a personas trans y no binarias</h3>
+        <ul>
+            <li>Si el presidente duda, solicita que mencione apellidos o número de DNI.</li>
+            <li>El miembro de la lista lee solo los apellidos.</li>
+            <li>Usar el pronombre “Usted”. Evitar comentarios ofensivos.</li>
+            <li><strong>Nunca impedir el voto por apariencia u orientación sexual.</strong></li>
+        </ul>
+        <h3>Cierre del sufragio</h3>
+        <p>A las <strong>5:00 p.m.</strong> se cierran las puertas del local. Solo votan las personas que están dentro o en la fila.</p>
+    </section>
+
+    <!-- POST SUFRAGIO -->
+    <section id="post-sufragio">
+        <h2>📝 Cierre del sufragio y llenado de actas</h2>
+        <ul>
+            <li>En la lista de electores, marcar con <strong>aspa</strong> en “no votó” a quienes no sufragaron.</li>
+            <li>Contar firmas/huellas para obtener <strong>total de votantes</strong>. Registrar subtotales por página y sumarlos.</li>
+            <li>El <strong>presidente firma la última página</strong> de la lista de electores; invita al personero a firmar si desea.</li>
+            <li>Guardar la lista en el <strong>sobre anaranjado</strong>.</li>
+            <li>Extraer las 4 actas de cada bolsa separadora y llenar la <strong>sección B (Sufragio)</strong>: número de ciudadanos que votaron, cédulas no utilizadas, observaciones, hora de finalización, datos y firma de miembros.</li>
+            <li>Volver a guardar las actas de sufragio en sus respectivas bolsas separadoras por color.</li>
+        </ul>
+    </section>
+
+    <!-- ESCRUTINIO DETALLADO -->
+    <section id="escrutinio">
+        <h2>📊 Escrutinio – Procedimiento oficial</h2>
+        <div class="card-highlight">
+            <strong>Preparación:</strong> Dejar solo el ánfora en la mesa, abrirla, vaciar las cédulas. Colocarlas con la cara interna hacia abajo. Verificar que tengan las firmas de los tres miembros.
+        </div>
+        <ul>
+            <li>Agrupar cédulas de 20 en 20, apilar de forma cruzada. Contar todas y verificar que coincidan con el total de votantes (acta de sufragio).</li>
+            <li>Voltear cédulas con cara interna hacia arriba.</li>
+        </ul>
+        <h3>Tipos de voto (según ONPE)</h3>
+        <ul>
+            <li><strong>Válido:</strong> cruz o aspa sobre símbolo/foto de una sola organización (en presidente). En otras elecciones: marca de partido + números preferenciales permitidos (senadores nacionales 1-20, senadores regionales 1-10, diputados 1-5, Parlamento Andino 1-5). Si no marca partido pero escribe números válidos, también es válido para el partido.</li>
+            <li><strong>Nulo:</strong> marca en más de un partido, signo no cruz/aspa, intersección fuera del recuadro preferencial, números no permitidos, cédula rota, falta firma del presidente en cara externa, escritos de nombre/firma/DNI, frases ajenas, cédula no entregada por la mesa.</li>
+            <li><strong>Blanco:</strong> sin marca ni números preferenciales.</li>
+        </ul>
+        <h3>Escrutinio por elecciones</h3>
+        <p><strong>Presidente y vicepresidentes (celeste):</strong> Usar hoja borrador y guía de cédula. Un miembro dicta, otro anota palotes, el tercero ordena. Al final sumar, verificar total y llenar las 4 actas de escrutinio. Cubrir con láminas de protección, guardar cada acta en sobres de colores (plomo, rojo, verde, celeste) y entregar a la ONPE marcando el cargo de entrega. Llenar y pegar cartel de resultados.</p>
+        <p><strong>Senadores nacionales (rosada) y regionales (marrón) – simultáneo:</strong> Se asignan roles: uno dicta, dos anotan en hojas borrador respectivas. Se revisa primero nacional, luego regional, mostrando a personeros. Al final, usar hoja de verificación, trasladar resultados a actas (4 por cada elección) con el mismo método de dos etapas, láminas, sobres de colores y carteles.</p>
+        <p><strong>Diputados (verde) y Parlamento Andino (amarilla):</strong> mismo procedimiento que senadores.</p>
+    </section>
+
+    <!-- CIERRE FINAL -->
+    <section id="final">
+        <h2>🔚 Cierre de la jornada electoral</h2>
+        <ul>
+            <li>Desglosar y distribuir los <strong>certificados de participación</strong> para los miembros de mesa.</li>
+            <li><strong>Repliegue de cédulas no impugnadas:</strong> usar la bolsa especial, guardar las cédulas utilizadas no impugnadas, completar etiqueta y entregar a ONPE.</li>
+            <li><strong>Destruir cédulas no utilizadas</strong> y colocarlas en la <strong>caja de restos electorales</strong>.</li>
+            <li><strong>Bolsa de reciclaje:</strong> colocar lapiceros, tampón y sobres de impugnación no usados; cerrar y poner en la caja de restos.</li>
+            <li>Entregar a la ONPE: caja de restos electorales, ánfora y cabinas. Usar el <strong>cargo de entrega</strong> marcando con aspa los ítems.</li>
+            <li>El <strong>presidente firma y recibe el cargo de entrega</strong>.</li>
+        </ul>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline">
+        <h2>⏱️ Timeline completo del día electoral</h2>
+        <div class="timeline-item"><div class="timeline-time">06:00 a.m.</div>Llegada de miembros de mesa, recepción de caja con material electoral, instalación, firma de cédulas, llenado de actas de instalación.</div>
+        <div class="timeline-item"><div class="timeline-time">07:00 a.m.</div><strong>Inicio del sufragio</strong>. Atención con trato preferente, uso de módulo temporal si es necesario.</div>
+        <div class="timeline-item"><div class="timeline-time">05:00 p.m.</div>Cierre de puertas. Se atiende a electores en cola. Concluye sufragio.</div>
+        <div class="timeline-item"><div class="timeline-time">Post 5:00 p.m.</div>Marcado de “no votó”, conteo de votantes, llenado de actas de sufragio, escrutinio por elecciones (presidente, senadores nacionales/regionales, diputados, parlamento andino), entrega de sobres con actas y carteles, repliegue de cédulas, destrucción de no utilizadas, entrega final y cargo.</div>
+    </section>
+
+    <!-- GLOSARIO INTERACTIVO -->
+    <section id="glosario">
+        <h2>📖 Glosario interactivo</h2>
+        <div class="glossary-ref" id="glossaryDefinition">
+            💡 Haz clic en cualquier término <span class="glossary-term" data-term="ejemplo">subrayado</span> para ver su definición aquí.
+        </div>
+        <h3>Lista completa de términos</h3>
+        <table id="glossaryTable">
+            <tr><td><strong>ONPE</strong></td><td>Oficina Nacional de Procesos Electorales. Organismo encargado de organizar las elecciones. Reemplaza a la sigla OMP mencionada en algunos materiales.</td></tr>
+            <tr><td><strong>Hoja de Control de Asistencia</strong></td><td>Documento donde los miembros de mesa registran su presencia con firma y huella.</td></tr>
+            <tr><td><strong>Sobre anaranjado</strong></td><td>Sobre plástico con letras anaranjadas donde se guarda la lista de electores y la hoja de control de asistencia.</td></tr>
+            <tr><td><strong>Bolsas separadoras de actas</strong></td><td>Bolsas de colores (celeste, rosada, marrón, verde, amarilla) para clasificar las actas por elección.</td></tr>
+            <tr><td><strong>Guía de cédula</strong></td><td>Instrumento que ayuda a revisar cada voto durante el escrutinio.</td></tr>
+            <tr><td><strong>Sobres de colores (escrutinio)</strong></td><td>Plomo, rojo, verde, celeste. Se utiliza un sobre por cada acta de escrutinio.</td></tr>
+            <tr><td><strong>Cargo de entrega</strong></td><td>Documento que acredita la entrega de actas y material electoral; el presidente lo firma al final.</td></tr>
+            <tr><td><strong>Módulo temporal de votación</strong></td><td>Espacio cercano a la entrada para votantes con dificultad de movilidad; los tres miembros se trasladan con material necesario.</td></tr>
+            <tr><td><strong>Voto válido / nulo / blanco</strong></td><td>Clasificaciones según las marcas en la cédula, definidas detalladamente en el escrutinio.</td></tr>
+        </table>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="checklist">
+        <h2>✅ Checklist final para el presidente</h2>
+        <div class="grid-roles">
+            <div class="role-card"><strong>Instalación</strong><br>✔ 6:00 a.m. presente<br>✔ Recibir caja y verificar 3 paquetes<br>✔ Firmar cédulas<br>✔ Llenar Hoja de Control y actas de instalación<br>✔ Guardar actas en bolsas separadoras</div>
+            <div class="role-card"><strong>Sufragio</strong><br>✔ Atender preferentes<br>✔ Seguir los 8 pasos<br>✔ Usar módulo temporal si necesario<br>✔ Respetar a personas trans/no binarias<br>✔ Cierre 5:00 p.m. con última cola</div>
+            <div class="role-card"><strong>Post-sufragio</strong><br>✔ Marcar “no votó”<br>✔ Contar votantes<br>✔ Llenar actas de sufragio (sección B)<br>✔ Guardar lista en sobre anaranjado</div>
+            <div class="role-card"><strong>Escrutinio</strong><br>✔ Contar cédulas vs votantes<br>✔ Clasificar válido/nulo/blanco<br>✔ Usar guía de cédula<br>✔ Llenar hojas borrador y actas<br>✔ Colocar láminas y sobres de colores<br>✔ Entregar a ONPE y marcar cargo</div>
+            <div class="role-card"><strong>Cierre final</strong><br>✔ Certificados<br>✔ Repliegue de cédulas no impugnadas<br>✔ Destruir cédulas no utilizadas<br>✔ Bolsa de reciclaje<br>✔ Entregar caja, ánfora, cabinas<br>✔ Firmar cargo de entrega</div>
+        </div>
+    </section>
+
+    <footer>
+        📌 Manual basado en el curso virtual oficial de la ONPE – Convencional EG 2026. Tu labor fortalece la democracia.<br>
+        🇵🇪 Revisa el material complementario en <strong>capacitate.onpe.gob.pe</strong>
+    </footer>
+</div>
+<a href="#" class="back2top">⬆ Subir</a>
+
+<script>
+    // menú móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navDrawer = document.getElementById('navDrawer');
+    const overlay = document.getElementById('overlay');
+    const closeDrawerBtn = document.getElementById('closeDrawer');
+    function openDrawer() { navDrawer.classList.add('open'); overlay.classList.add('show'); }
+    function closeDrawerFunc() { navDrawer.classList.remove('open'); overlay.classList.remove('show'); }
+    if(menuToggle) menuToggle.addEventListener('click', openDrawer);
+    if(closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawerFunc);
+    if(overlay) overlay.addEventListener('click', closeDrawerFunc);
+
+    // glosario interactivo: clic en .glossary-term muestra definición
+    const glossaryMap = {};
+    const rows = document.querySelectorAll('#glossaryTable tr');
+    rows.forEach(row => {
+        const termCell = row.cells[0];
+        const defCell = row.cells[1];
+        if(termCell && defCell) {
+            const term = termCell.innerText.trim().toLowerCase();
+            glossaryMap[term] = defCell.innerText;
+        }
+    });
+    // añadir manualmente algunos sinónimos
+    glossaryMap['omp'] = glossaryMap['onpe'] || "Oficina Nacional de Procesos Electorales.";
+    glossaryMap['ejemplo'] = "Haz clic en cualquier término subrayado para ver su definición detallada.";
+
+    document.querySelectorAll('.glossary-term').forEach(termEl => {
+        termEl.addEventListener('click', (e) => {
+            e.preventDefault();
+            let key = termEl.getAttribute('data-term') || termEl.innerText.trim().toLowerCase();
+            let definition = glossaryMap[key];
+            if (!definition) {
+                // buscar en tabla directamente
+                const targetRow = Array.from(rows).find(r => r.cells[0] && r.cells[0].innerText.trim().toLowerCase() === key);
+                if(targetRow) definition = targetRow.cells[1].innerText;
+            }
+            if(definition) {
+                document.getElementById('glossaryDefinition').innerHTML = `📖 <strong>${termEl.innerText}</strong><br>${definition}`;
+            } else {
+                document.getElementById('glossaryDefinition').innerHTML = `📖 <strong>${termEl.innerText}</strong><br>Definición disponible en la tabla del glosario.`;
+            }
+            document.getElementById('glossaryDefinition').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+</body>
+</html>
